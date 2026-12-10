@@ -84,11 +84,21 @@
   #btn-menu {
     display: block;
     width: 65px;
-    padding: 0;
-    margin: 10px 0 0 -15px;
+    // 24px tall touch target (WCAG 2.2); margins offset the padding so the
+    // text and the menu below stay where they were
+    padding: 3px 0;
+    margin: 7px 0 -3px -15px;
+    border: 0;
+    background: none;
+    font: inherit;
     letter-spacing: 2px;
     color: $body-text;
     text-align: center;
+    cursor: pointer;
+  }
+
+  #btn-menu[hidden] {
+    display: none;
   }
 
   nav {
@@ -97,7 +107,7 @@
     padding: 0 0 20px 0;
 
     ul {
-      display: none;
+      display: block;
       width: 250px;
       margin: 0 auto 30px auto;
     }
@@ -109,12 +119,10 @@
     }
   }
 
-  input[type=checkbox]{
+  // Menu collapsed. Without JavaScript the button stays hidden and its
+  // aria-expanded never matters, so the menu shows.
+  #btn-menu:not([hidden])[aria-expanded="false"] + nav > ul {
     display: none;
-  }
-
-  input[type=checkbox]:checked ~ nav > ul {
-    display: block;
   }
 
   p {

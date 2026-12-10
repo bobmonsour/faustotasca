@@ -1,11 +1,31 @@
 <header>
-  <input type="checkbox" id="checkbox-toggle">
-  <label for="checkbox-toggle" id="btn-menu">MENU</label>
+  {# Mobile menu toggle: a disclosure button (WAI-ARIA APG pattern), shown
+     only in the mobile layout. It starts hidden and the script below reveals
+     it, so without JavaScript the menu is simply always shown. #}
+  <button type="button" id="btn-menu" aria-expanded="false" aria-controls="main-menu" hidden>MENU</button>
   <nav>
-    <ul>
+    <ul id="main-menu">
     {% for link in site.mainNavLinks %}
       <li class="{{ link.class }}"><a href="{{ link.url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.text }}</a></li>
     {% endfor %}
     </ul>
   </nav>
+  <script>
+    (() => {
+      const header = document.currentScript.parentElement;
+      const button = document.getElementById("btn-menu");
+      const setOpen = (open) => button.setAttribute("aria-expanded", String(open));
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        setOpen(button.getAttribute("aria-expanded") !== "true");
+      });
+      // Escape closes the open menu and returns focus to the button
+      header.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+          setOpen(false);
+          button.focus();
+        }
+      });
+    })();
+  </script>
 </header>
