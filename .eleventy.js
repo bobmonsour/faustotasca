@@ -1,8 +1,11 @@
+const fs = require("node:fs");
+const path = require("node:path");
+
 module.exports = async function (eleventyConfig) {
   // Optimize every <img> in the output HTML: resized copies in modern
-  // formats, wrapped in <picture>, written to _site/img/
+  // formats, wrapped in <picture>.
   const { eleventyImageTransformPlugin } = await import("@11ty/eleventy-img");
-  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+  const imageOptions = {
     formats: ["avif", "webp", "jpeg"],
     widths: [400, 800, "auto"],
     htmlOptions: {
@@ -12,7 +15,24 @@ module.exports = async function (eleventyConfig) {
         decoding: "async",
       },
     },
-  });
+  };
+  // In a full build, write the images to .cache/ and copy them into the site
+  // at /img/built/. Netlify keeps .cache/ between builds (netlify-plugin-cache
+  // in netlify.toml), and eleventy-img skips any image whose output file
+  // already exists, so only new or changed images are processed. The dev
+  // server makes images on request instead and doesn't need this.
+  // The copy happens after the build, not as a passthrough copy: passthrough
+  // copies run before the image transform has written anything, so on a
+  // build with an empty cache every image would be missing from the site.
+  if (process.env.ELEVENTY_RUN_MODE === "build") {
+    const imageCacheDir = ".cache/@11ty/img/";
+    imageOptions.outputDir = imageCacheDir;
+    imageOptions.urlPath = "/img/built/";
+    eleventyConfig.on("eleventy.after", ({ directories }) => {
+      fs.cpSync(imageCacheDir, path.join(directories.output, "img/built"), { recursive: true });
+    });
+  }
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, imageOptions);
 
   // Copy these dirs and files to their respective _site dirs
   // (originals kept at /images/ so existing image URLs still work)

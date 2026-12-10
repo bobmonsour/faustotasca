@@ -1,0 +1,7 @@
+# Keep .cache/ between builds so Eleventy Image reuses the images it has
+# already processed (see the image plugin setup in .eleventy.js).
+[[plugins]]
+package = "netlify-plugin-cache"
+
+  [plugins.inputs]
+  paths = [".cache"]
