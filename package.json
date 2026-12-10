@@ -8,8 +8,9 @@
     "watch:sass": "npx sass sass:_site/css --watch",
     "start": "npm run watch:eleventy & npm run watch:sass",
     "build": "sass sass:_site/css && eleventy",
-    "clean": "rm -rf ./_site",
-    "rs": "npm run clean && npm run start"
+    "clean": "mkdir -p _site && find _site -mindepth 1 -delete",
+    "rs": "npm run clean && npm run start",
+    "dropbox-ignore": "mkdir -p _site .cache node_modules && xattr -w 'com.apple.fileprovider.ignore#P' 1 _site .cache node_modules && xattr -w com.dropbox.ignored 1 _site .cache node_modules"
   },
   "keywords": [],
   "author": "Bob Monsour",
