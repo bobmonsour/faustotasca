@@ -44,6 +44,12 @@ main a, footer a {
   }
 }
 
+// Links within body text keep the hover line all the time, so they aren't
+// told apart from the surrounding text by color alone
+main p a {
+  border-bottom: 2px solid $headline-color;
+}
+
 header {
   position: sticky;
   top: 0;

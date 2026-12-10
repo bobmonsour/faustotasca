@@ -18,17 +18,17 @@ To contact us please include your name, contact information, and comments in the
 <form id="contact" name="Fausto Tasca website inquiry" action="/form-success.html" method="POST" data-netlify="true" netlify-honeypot="bot-field">
   {# <h2>say more here. or above, and remove this text</h2> #}
   <fieldset>
-    <input placeholder="Your name" type="text" name="name" tabindex="1" required autofocus>
+    <input placeholder="Your name" type="text" name="name" required autofocus>
     <input class="other-form-field" name="bot-field">
   </fieldset>
   <fieldset>
-    <input placeholder="Your email address" type="email" name="email" tabindex="2" required>
+    <input placeholder="Your email address" type="email" name="email" required>
   </fieldset>
   <fieldset>
-    <input placeholder="Subject" type="text" name="subject" tabindex="3" required>
+    <input placeholder="Subject" type="text" name="subject" required>
   </fieldset>
   <fieldset>
-    <textarea placeholder="Type your message here...." name="message" tabindex="4" required></textarea>
+    <textarea placeholder="Type your message here...." name="message" required></textarea>
   </fieldset>
   <fieldset>
     <button name="submit" type="submit" id="contact-submit" data-submit="...Sending">Send</button>

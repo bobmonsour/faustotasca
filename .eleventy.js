@@ -25,6 +25,9 @@ module.exports = async function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({
     "node_modules/lite-youtube-embed/src/lite-yt-embed.css": "assets/lite-yt-embed.css",
     "node_modules/lite-youtube-embed/src/lite-yt-embed.js": "assets/lite-yt-embed.js",
+    // self-hosted Cardo (regular, Latin), declared in sass/_fonts.scss
+    "node_modules/@fontsource/cardo/files/cardo-latin-400-normal.woff2":
+      "assets/fonts/cardo-latin-400-normal.woff2",
   });
 
   // Shortcode for the current year
@@ -45,16 +48,51 @@ module.exports = async function (eleventyConfig) {
       .replace(/, -/g, ", ")
       .replace(/&(?!#?\w+;)/g, "&amp;") // keep entities like &#8211; intact
       .replace(/"/g, "&quot;");
-  const figure = (image, caption, attributes = "") =>
-    `<figure${attributes}><img src="/images/${image}" alt="${altText(caption)}">` +
+  // A few scans are too small to fill a phone screen sharply. In the mobile
+  // layout these are shown no wider than Lighthouse accepts for their size
+  // (it allows 0.75 x 1.5 = 1.125 image pixels per CSS pixel on its test phone)
+  // instead of being stretched to full width. The cap is worked out from the
+  // file's real width, so a larger scan of one of these needs no cap and gets none.
+  const { default: Image } = await import("@11ty/eleventy-img");
+  const capOnPhones = ["KopekInterior.jpg", "CarusoNonno.jpg", "DetailSketch.jpg"];
+  const phoneMaxWidth = new Map();
+  eleventyConfig.on("eleventy.before", async () => {
+    phoneMaxWidth.clear();
+    for (const image of capOnPhones) {
+      const stats = await Image(`src/images/${image}`, {
+        statsOnly: true, dryRun: true, widths: ["auto"], formats: ["jpeg"],
+      });
+      const cap = Math.floor(stats.jpeg[0].width / 1.125) - 1;
+      if (cap < 430) phoneMaxWidth.set(image, cap); // 430px: widest common phone
+    }
+  });
+  const phoneCap = (image) =>
+    phoneMaxWidth.has(image) ? ` style="--phone-max-width: ${phoneMaxWidth.get(image)}px"` : "";
+
+  const figure = (image, caption, attributes = "", imgAttributes = "") =>
+    `<figure${attributes}><img src="/images/${image}" alt="${altText(caption)}"${imgAttributes}${phoneCap(image)}>` +
     `<figcaption>${captionHtml(caption)}</figcaption></figure>`;
 
-  eleventyConfig.addShortcode("figure", (image, caption) =>
-    figure(image, caption, ' class="image-single"')
-  );
-  eleventyConfig.addShortcode("figurePair", (image1, caption1, image2, caption2) =>
-    `<div class="image-pair">${figure(image1, caption1)}${figure(image2, caption2)}</div>`
-  );
+  // The first figure on a page is usually its largest visible element, so
+  // load it right away at high priority instead of lazily. Eager images need
+  // an explicit sizes (widths from sass/_base.scss and _mobile.scss).
+  const figuresSeen = new Map();
+  eleventyConfig.on("eleventy.before", () => figuresSeen.clear());
+  const isFirstFigure = (page) => {
+    const count = figuresSeen.get(page.inputPath) || 0;
+    figuresSeen.set(page.inputPath, count + 1);
+    return count === 0;
+  };
+  const eager = (sizes) => ` loading="eager" fetchpriority="high" sizes="${sizes}"`;
+
+  eleventyConfig.addShortcode("figure", function (image, caption) {
+    const img = isFirstFigure(this.page) ? eager("(max-width: 1024px) 100vw, 700px") : "";
+    return figure(image, caption, ' class="image-single"', img);
+  });
+  eleventyConfig.addShortcode("figurePair", function (image1, caption1, image2, caption2) {
+    const img = isFirstFigure(this.page) ? eager("(max-width: 1024px) 100vw, 336px") : "";
+    return `<div class="image-pair">${figure(image1, caption1, "", img)}${figure(image2, caption2, "", img)}</div>`;
+  });
 
   // YouTube video that loads the player only when clicked (lite-youtube-embed).
   // Pages using it need `youtube: true` in their front matter.

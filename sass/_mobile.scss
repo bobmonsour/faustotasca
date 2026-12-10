@@ -54,6 +54,10 @@
   img, figcaption {
     width: 100%;
   }
+
+  img {
+    max-width: var(--phone-max-width, #{$images-width});
+  }
 }
 
   h1 {
@@ -125,6 +129,8 @@
     margin: 0;
     img {
       width: 100vw;
+      // set on scans too small to stretch to full width (see .eleventy.js)
+      max-width: var(--phone-max-width, #{$images-width});
       padding: 0;
     }
     figcaption {
