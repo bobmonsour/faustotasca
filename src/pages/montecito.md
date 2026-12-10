@@ -3,8 +3,6 @@ title: Fausto Bellino Tasca | Montecito
 description: Fausto Tasca designed room interiors for mansions of the wealthy of Montecito. He also painted intricate designs for the interiors of these estate homes.
 keywords: Mrs. Norton, dining room, Italianate style, watercolor sketch
 ---
-{% from "macros.njk" import imageSingle %}
-{% from "macros.njk" import imagePair %}
 
 ## Montecito, California
 
@@ -14,34 +12,28 @@ On a very memorable evening, Fausto presented the Mission painting to the King a
 
 <blockquote><p>To her august majesty, the Queen of the Belgians. I make this gift with reverence, this is my work through the aid of my benefactress, Mrs. Norton. With profound respect. Fausto Tasca.</p></blockquote>
 
-{{ imageSingle(
+{% figure
 'DetailSketch.jpg',
-'Watercolor study for room interior, 1919, -Archive of the Tasca Estate')
-}}
+'Watercolor study for room interior, 1919, -Archive of the Tasca Estate' %}
 
-{{ imageSingle(
+{% figure
 'MontecitoDR1.jpg',
-'Photo #1 of Dining Room, Montecito estate, 1919, -Design and decorative painting, -Archive of the Tasca Estate')
-}}
+'Photo #1 of Dining Room, Montecito estate, 1919, -Design and decorative painting, -Archive of the Tasca Estate' %}
 
-{{ imageSingle(
+{% figure
 'Lumachrome.jpg',
-'Diana, Roman Goddess of the Hunt, Birthing, and the Moon, -Lumachrome by Fausto Tasca, 1919, -Installed painting in the niche above the fireplace, -Archive of the Tasca Estate')
-}}
+'Diana, Roman Goddess of the Hunt, Birthing, and the Moon, -Lumachrome by Fausto Tasca, 1919, -Installed painting in the niche above the fireplace, -Archive of the Tasca Estate' %}
 
-{{ imageSingle(
+{% figure
 'MontecitoDR2.jpg',
-'Photo #2 of Dining Room, Montecito estate, 1919, -Design and decorative painting, -Archive of the Tasca Estate')
-}}
+'Photo #2 of Dining Room, Montecito estate, 1919, -Design and decorative painting, -Archive of the Tasca Estate' %}
 
 During this era, Italian-themed interior decoration was apparently popular with the wealthy. Fausto earned commissions to design and execute room decorations for more than a few Montecito estates.
 
-{{ imageSingle(
+{% figure
 'WatercolorDiningRoom2.jpg',
-'Design for Italianate dining room, 1919 or 1920, -Watercolor on paper, -Archive of the Tasca Estate')
-}}
+'Design for Italianate dining room, 1919 or 1920, -Watercolor on paper, -Archive of the Tasca Estate' %}
 
-{{ imageSingle(
+{% figure
 'DiningRoomArchedWindows2.jpg',
-'Design for Italianate dining room, 1919&#8211;1920, -Photograph of completed project, photographer unknown, -Archive of the Tasca Estate')
-}}
+'Design for Italianate dining room, 1919&#8211;1920, -Photograph of completed project, photographer unknown, -Archive of the Tasca Estate' %}

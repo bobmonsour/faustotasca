@@ -48,23 +48,11 @@
     }
   }
 
-.image-pair {
-  .image1 {
-    width: 100%;
-    order: 1;
-  }
-  .image2 {
-    width: 100%;
-    order: 2;
-  }
+.image-pair figure {
+  display: block;
 
-  .caption1 {
+  img, figcaption {
     width: 100%;
-    order: 1;
-  }
-  .caption2 {
-    width: 100%;
-    order: 2;
   }
 }
 
@@ -139,7 +127,7 @@
       width: 100vw;
       padding: 0;
     }
-    p {
+    figcaption {
       width: 100vw;
       padding: 10px;
       font-size: .9rem;

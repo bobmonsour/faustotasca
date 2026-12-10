@@ -54,35 +54,44 @@ header {
   img {
     display: block;
     max-width: $images-width;
+    height: auto; // keep proportions when the width is scaled down
     margin: 30px auto 5px auto;
   }
-  p {
-    margin-bottom: 75px;
+  figcaption {
+    max-width: 800px;
+    margin: 0 auto 75px auto;
     padding: 10px 0;
     text-align: center;
     font-size: .8rem;
     font-style: italic;
+    font-weight: 100;
+    color: $body-text;
     line-height: 1.4;
+    letter-spacing: 1px;
   }
 }
 
+// Two figures side by side: images share the first row, captions the second
 .image-pair {
   max-width: $images-width;
   margin: 0 auto;
-  display: flex;
-  flex-flow: row wrap;
-  justify-content: space-evenly;
+  display: grid;
+  grid-template-columns: 48% 48%;
+  justify-content: space-around;
 
-  .image1, .image2 {
-    width: 48%;
-    order: 1;
+  figure {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+
+  // the image: a <picture> once the image transform has run
+  figure > :first-child {
     align-self: center;
   }
 
-  .caption1, .caption2 {
-    width: 48%;
-    order: 2;
-    align-self: top;
+  img, figcaption {
+    width: 100%;
   }
 }
 
