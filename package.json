@@ -8,8 +8,7 @@
     "watch:sass": "npx sass sass:_site/css --watch",
     "start": "npm run watch:eleventy & npm run watch:sass",
     "build": "sass sass:_site/css && eleventy",
-    "clean": "rimraf ./_site",
-    "links": "npx check-html-links _site",
+    "clean": "rm -rf ./_site",
     "rs": "npm run clean && npm run start"
   },
   "keywords": [],
@@ -17,10 +16,6 @@
   "license": "ISC",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
-    "rimraf": "^3.0.2",
     "sass": "^1.51.0"
-  },
-  "dependencies": {
-    "check-html-links": "^0.2.4"
   }
 }
