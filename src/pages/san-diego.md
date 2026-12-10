@@ -2,6 +2,7 @@
 title: Fausto Bellino Tasca | San Diego
 description: Fausto Tasca’s important commission for the design and decorative painting for the interior of Our Lady of the Rosary Church in San Diego, California, was completed in about 2 years. Part of this commission included the design and execution of 13 stained glass windows.
 keywords: Our Lady of the Rosary, Church of the Fishermen, Father Rabagliati, stained glass, Last Judgement, Crucifixion, mural
+youtube: true
 ---
 
 ## San Diego, California
@@ -16,9 +17,7 @@ The construction of the church began on August 17, 1923 and most of the work was
 
 Fausto Tasca won the commission to decorate the entire interior of the church. His plan was ambitious. It included two huge murals, several ceiling medallions, and grisailles of cherubs and angels.
 
-<div class="videoWrapper">
-  <iframe class="video" src="https://www.youtube.com/embed/GdIYWchxEcM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
+{% youtube "GdIYWchxEcM", "Convivio Films Teaser Trailer: Episode 1 - The Pillars of Creation: Our Lady of the Rosary Parish" %}
 
 {% figure
 'AltarCeiling.jpg',
@@ -86,9 +85,7 @@ A written history of the first 90 years of Our Lady of the Rosary <a href="https
 
 In 2010, a brief documentary of the church was created, highlighting its history and describing the artwork.
 
-<div class="videoWrapper">
-  <iframe class="video" src="https://www.youtube.com/embed/OZIxDF8x9dE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
+{% youtube "OZIxDF8x9dE", "Our Lady of the Rosary: The Jewel of Little Italy" %}
 
 Our Lady of the Rosary Church remains a beloved landmark in the community. In 2020, and extensive restoration was undertaken to restore and repair the church and its well-known artwork. Local TV station KUSI broadcast three short videos documenting the restoration, each featuring as host interior designer, Joan Peters.
 

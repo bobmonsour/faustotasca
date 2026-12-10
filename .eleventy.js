@@ -22,6 +22,10 @@ module.exports = async function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("robots.txt");
   eleventyConfig.addPassthroughCopy("_redirects");
   eleventyConfig.addPassthroughCopy("yandex_16ac9ffcc8cf6f38.html");
+  eleventyConfig.addPassthroughCopy({
+    "node_modules/lite-youtube-embed/src/lite-yt-embed.css": "assets/lite-yt-embed.css",
+    "node_modules/lite-youtube-embed/src/lite-yt-embed.js": "assets/lite-yt-embed.js",
+  });
 
   // Shortcode for the current year
   eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
@@ -51,6 +55,22 @@ module.exports = async function (eleventyConfig) {
   eleventyConfig.addShortcode("figurePair", (image1, caption1, image2, caption2) =>
     `<div class="image-pair">${figure(image1, caption1)}${figure(image2, caption2)}</div>`
   );
+
+  // YouTube video that loads the player only when clicked (lite-youtube-embed).
+  // Pages using it need `youtube: true` in their front matter.
+  //   {% youtube "GdIYWchxEcM", "Video title" %}
+  // Without JavaScript it is a link to the video on YouTube.
+  // The open tag sits on its own line so Markdown keeps this as an HTML block.
+  eleventyConfig.addShortcode("youtube", (id, title) => {
+    const safeTitle = title.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    return (
+      `<lite-youtube videoid="${id}" title="${safeTitle}" ` +
+      `style="background-image: url('https://i.ytimg.com/vi/${id}/hqdefault.jpg');">\n` +
+      `<a href="https://www.youtube.com/watch?v=${id}" class="lyt-playbtn" title="Play Video">` +
+      `<span class="lyt-visually-hidden">Play Video: ${safeTitle}</span></a>\n` +
+      `</lite-youtube>`
+    );
+  });
 
   return {
     markdownTemplateEngine: "njk",
